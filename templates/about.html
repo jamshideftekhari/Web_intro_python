@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Flask Web App{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <h1>About This Application</h1>
+
+    <h2>Key Concepts Demonstrated</h2>
+
+    <div class="concept-list">
+        <div class="concept-item">
+            <h3>1. Routing</h3>
+            <p>Flask uses the <code>@app.route()</code> decorator to map URLs to Python functions.
+               Each route can handle different HTTP methods (GET, POST, etc.).</p>
+            <pre><code>@app.route('/')
+def home():
+    return render_template('home.html')</code></pre>
+        </div>
+
+        <div class="concept-item">
+            <h3>2. Templates</h3>
+            <p>Flask uses Jinja2 templating engine to generate dynamic HTML.
+               Templates can inherit from base templates and use variables passed from Python.</p>
+            <pre><code>{% raw %}{{ variable_name }}
+{% for item in items %}
+    ...
+{% endfor %}{% endraw %}</code></pre>
+        </div>
+
+        <div class="concept-item">
+            <h3>3. Static Files</h3>
+            <p>CSS, JavaScript, and images are served from the <code>static/</code> folder.
+               Use <code>url_for('static', filename='...')</code> to reference them.</p>
+        </div>
+
+        <div class="concept-item">
+            <h3>4. Form Handling</h3>
+            <p>Forms can be processed using <code>request.form.get()</code> to retrieve submitted data.
+               See the Contact page for an example.</p>
+        </div>
+
+        <div class="concept-item">
+            <h3>5. Dynamic Routes</h3>
+            <p>URL parameters can be captured using angle brackets: <code>/greet/&lt;name&gt;</code></p>
+            <p>Try it:
+               <a href="{{ url_for('greet', name='Alice') }}">Greet Alice</a> or
+               <a href="{{ url_for('greet', name='Bob') }}">Greet Bob</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Flask Web App{% endblock %}
+
+{% block content %}
+<div class="content-section centered">
+    <div class="greeting-box">
+        <h1>Hello, {{ name }}! 👋</h1>
+        <p>This is a dynamic route example. The name "{{ name }}" was captured from the URL.</p>
+
+        <div class="info-box">
+            <h3>Try different names:</h3>
+            <p>Change the URL to <code>/greet/YourName</code> to see different greetings!</p>
+            <p>Examples:</p>
+            <ul>
+                <li><a href="{{ url_for('greet', name='Alice') }}">/greet/Alice</a></li>
+                <li><a href="{{ url_for('greet', name='Bob') }}">/greet/Bob</a></li>
+                <li><a href="{{ url_for('greet', name='Charlie') }}">/greet/Charlie</a></li>
+            </ul>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

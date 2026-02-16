@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Flask Web App{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Flask Web Development!</h1>
+    <p class="subtitle">A Simple Introduction to Building Web Applications with Python</p>
+</div>
+
+<div class="content-section">
+    <h2>What is Flask?</h2>
+    <p>Flask is a lightweight Python web framework that makes it easy to build web applications.
+       It's perfect for beginners and powerful enough for production applications.</p>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>Easy to Learn</h3>
+        <p>Flask has a simple and intuitive API that makes web development accessible.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Flexible</h3>
+        <p>Flask doesn't force a particular project structure or require complicated boilerplate code.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Extensible</h3>
+        <p>Add functionality as needed with numerous extensions for databases, authentication, and more.</p>
+    </div>
+</div>
+
+<div class="content-section">
+    <h2>Try it Out!</h2>
+    <p>Visit the <a href="{{ url_for('about') }}">About</a> page to learn more,
+       or <a href="{{ url_for('contact') }}">Contact</a> to see a form in action.</p>
+    <p>You can also try the dynamic route:
+       <a href="{{ url_for('greet', name='Student') }}">Greet a user</a></p>
+</div>
+{% endblock %}
